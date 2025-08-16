@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  music_bot:
+    build: .
+    container_name: discord_music_bot
+    restart: unless-stopped
+    volumes:
+      - ./music_bot.py:/app/music_bot.py
+    environment:
+      - DISCORD_TOKEN=your_discord_bot_token_here
+      - SPOTIFY_CLIENT_ID=your_spotify_client_id_here
+      - SPOTIFY_CLIENT_SECRET=your_spotify_client_secret_here
+      - FFMPEG_PATH=/usr/bin/ffmpeg
