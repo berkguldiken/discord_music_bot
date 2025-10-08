@@ -1,17 +1,20 @@
-# Music Bot with Spotify Support
+# Music Bot with Spotify Support & Server Playlists
 
-A Discord music bot that can play music from both YouTube and Spotify using the same commands.
+A Discord music bot that can play music from both YouTube and Spotify using the same commands, with server-wide playlist management.
 
 ## Features
 
 - **YouTube Support**: Play videos, search by name, and handle playlists
 - **Spotify Support**: Play tracks and playlists from Spotify
+- **Server Playlists**: Create and manage playlists specific to each Discord server
 - **Unified Commands**: Same commands work for both platforms
 - **Queue Management**: Add songs to queue and manage playback
 - **Interactive Controls**: Skip, stop, and queue management buttons
+- **Interactive UI**: Dropdown menus for easy playlist selection
 
 ## Commands
 
+### Music Playback
 - `!mplay <song name or URL>` - Play a song from YouTube or Spotify
 - `!mplaylist <playlist URL>` - Play a playlist from YouTube or Spotify
 - `!mspotify <song name>` - Search Spotify for a song and play it
@@ -19,6 +22,22 @@ A Discord music bot that can play music from both YouTube and Spotify using the 
 - `!mstop` - Stop playback and disconnect
 - `!mqueue` - Show the current queue
 - `!mtest` - Test Spotify API connectivity
+
+### Server Playlist Management
+- `!playlist_create <name>` / `!plcreate <name>` - Create a new server playlist
+- `!playlist_list` / `!pllist` - List all playlists in the server
+- `!playlist_show <name>` / `!plshow <name>` - Show songs in a specific playlist
+- `!playlist_add <playlist> <song>` / `!pladd <playlist> <song>` - Add song to playlist
+- `!playlist_remove <playlist> <number>` / `!plremove <playlist> <number>` - Remove song by number
+- `!playlist_play <name>` / `!plplay <name>` - Play a server playlist
+- `!playlist_play_interactive` / `!plplayi` - Play playlist with interactive dropdown
+- `!playlist_delete <name>` / `!pldelete <name>` - Delete playlist (creator only)
+- `!playlist_stats` / `!plstats` - Show playlist statistics for the server
+- `!save_current_playlist <name>` / `!saveplaylist <name>` / `!spl <name>` - Save current session as playlist
+- `!clear_session` / `!clearsession` / `!cs` - Clear current session history
+- `!session_stats` / `!sessionstats` / `!ss` - Show session statistics
+- `!playlist_help` / `!plhelp` - Show playlist commands help
+- `!playlist_quickstart` / `!plquick` - Quick start guide for playlists
 
 ## Setup
 
@@ -82,8 +101,22 @@ Make sure FFmpeg is installed and accessible in your system PATH, or set the `FF
 - `!mplay https://open.spotify.com/track/...` - Play Spotify track
 - `!mplaylist https://open.spotify.com/playlist/...` - Play Spotify playlist
 
+### Server Playlists
+- `!playlist_create My Favorites` - Create a new playlist
+- `!playlist_add My Favorites Never Gonna Give You Up` - Add song by name
+- `!playlist_add My Favorites https://youtube.com/watch?v=...` - Add song by URL
+- `!playlist_play My Favorites` - Play the entire playlist
+- `!playlist_play_interactive` - Choose from a dropdown menu
+- `!playlist_list` - List playlists with interactive selection
+- `!playlist_show My Favorites` - View all songs in the playlist
+- `!playlist_remove My Favorites 1` - Remove the first song
+- `!saveplaylist My YouTube Mix` - Save current session as a playlist
+- `!sessionstats` - Show how many songs played/remaining
+- `!clearsession` - Clear session history
+
 ## How It Works
 
+### Music Playback
 The bot automatically detects whether you're using a YouTube or Spotify URL:
 
 - **YouTube URLs**: Played directly using yt-dlp
@@ -91,6 +124,24 @@ The bot automatically detects whether you're using a YouTube or Spotify URL:
 - **Text searches**: Always search YouTube for the best audio quality
 
 This approach ensures high-quality audio playback while maintaining compatibility with Spotify's extensive music library.
+
+### Server Playlists
+The playlist system is designed to be server-specific and collaborative:
+
+- **Server Isolation**: Each Discord server has its own set of playlists stored in `server_playlists.json`
+- **Collaborative**: Anyone in the server can add songs to any playlist
+- **Creator Control**: Only the playlist creator can delete their playlists
+- **Multiple Sources**: Playlists can contain songs from YouTube, Spotify, or search queries
+- **Interactive UI**: Use dropdown menus for easy playlist selection
+- **Persistent Storage**: Playlists are saved to disk and persist between bot restarts
+
+### Playlist Data Structure
+Each playlist contains:
+- Unique ID and name
+- Creator information
+- Creation timestamp
+- List of songs with metadata (title, URL, duration, thumbnail, etc.)
+- Song addition tracking (who added what and when)
 
 ## Notes
 

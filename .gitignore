@@ -1,3 +1,6 @@
 .env
 botkey.txt
 .cache
+__pycache__
+
+*.json
